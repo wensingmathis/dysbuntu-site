@@ -1,0 +1,1616 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@100..900&display=swap");
+
+/* Dysbuntu Custom Styles & Accessibility Enhancements */
+
+/*
+From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/selfish-owl-57
+MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
+*/
+.dysbuntu-home-preview {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  aspect-ratio: 448 / 291;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 0 0 5px #ffffff80;
+  perspective: 1000px;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dysbuntu-home-preview:hover,
+.dysbuntu-home-preview:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+}
+
+.dysbuntu-home-preview:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 5px;
+}
+
+.dysbuntu-home-preview__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dysbuntu-home-preview:hover .dysbuntu-home-preview__image,
+.dysbuntu-home-preview:focus-visible .dysbuntu-home-preview__image {
+  scale: 0;
+}
+
+.dysbuntu-home-preview__content {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: #f2f2f2;
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dysbuntu-home-preview:hover .dysbuntu-home-preview__content,
+.dysbuntu-home-preview:focus-visible .dysbuntu-home-preview__content {
+  transform: rotateX(0deg);
+}
+
+.dysbuntu-home-preview__title {
+  margin: 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dysbuntu-home-preview__description {
+  margin: 10px 0 0;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.dysbuntu-home-preview__foundation {
+  display: block;
+  margin-top: 12px;
+  color: #E95420;
+  font-weight: 700;
+}
+
+/*
+From Uiverse.io by SteveBloX - https://uiverse.io/SteveBloX/dangerous-warthog-85
+MIT License, Copyright (c) SteveBloX (SteveBloX)
+*/
+.dysbuntu-values-card {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 292px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 1px solid #fff;
+  border-radius: 17px;
+  background: rgba(217, 217, 217, 0.58);
+  box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(6px);
+  color: #000;
+  cursor: pointer;
+  font-weight: bolder;
+  text-align: center;
+  transition: all 0.5s;
+  user-select: none;
+}
+
+.dysbuntu-values-card:hover {
+  transform: scale(1.05);
+  border-color: #000;
+}
+
+.dysbuntu-values-card:active {
+  transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.dysbuntu-accessibility-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: filter 0.3s;
+}
+
+.dysbuntu-values-card:hover .dysbuntu-accessibility-icon {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.dysbuntu-liberty-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  transition: filter 0.3s;
+}
+
+.dysbuntu-values-card:hover .dysbuntu-liberty-icon {
+  filter: invert(1);
+}
+
+.dysbuntu-confidentiality-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: filter 0.3s;
+}
+
+.dysbuntu-values-card:hover .dysbuntu-confidentiality-icon {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+/*
+From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/afraid-falcon-17
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+*/
+.dysbuntu-404-home-link {
+  position: relative;
+  display: flex;
+  width: 50px;
+  height: 50px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: none;
+  border-radius: 50%;
+  background-color: rgb(20, 20, 20);
+  box-shadow: 0 0 0 4px rgba(180, 160, 255, 0.253);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.dysbuntu-404-home-link-icon {
+  width: 12px;
+  transition: all 0.3s;
+}
+
+.dysbuntu-404-home-link-icon path {
+  fill: #fff;
+}
+
+.dysbuntu-404-home-link::before {
+  position: absolute;
+  bottom: -20px;
+  color: #fff;
+  content: attr(data-tooltip);
+  font-size: 0;
+}
+
+.dysbuntu-404-home-link:hover,
+.dysbuntu-404-home-link:focus-visible {
+  width: 140px;
+  align-items: center;
+  border-radius: 50px;
+  background-color: rgb(181, 160, 255);
+}
+
+.dysbuntu-404-home-link:hover .dysbuntu-404-home-link-icon,
+.dysbuntu-404-home-link:focus-visible .dysbuntu-404-home-link-icon {
+  transform: translateY(-200%);
+}
+
+.dysbuntu-404-home-link:hover::before,
+.dysbuntu-404-home-link:focus-visible::before {
+  bottom: unset;
+  font-size: 13px;
+  opacity: 1;
+  transition-duration: 0.3s;
+}
+
+.dysbuntu-404-home-link:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 4px;
+}
+
+/*
+From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/new-cougar-63
+MIT License, Copyright (c) preet_7613 (Preet)
+*/
+.dysbuntu-404-face-container {
+  display: flex;
+  height: 500px;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff00;
+  color: #1a1a1a;
+}
+
+.dysbuntu-404-face {
+  width: 200px;
+}
+
+.dysbuntu-404-face__eyes,
+.dysbuntu-404-face__eye-lid,
+.dysbuntu-404-face__mouth-left,
+.dysbuntu-404-face__mouth-right,
+.dysbuntu-404-face__nose,
+.dysbuntu-404-face__pupil {
+  animation: dysbuntu-404-face-eyes 1s 0.3s forwards;
+}
+
+.dysbuntu-404-face__eye-lid,
+.dysbuntu-404-face__pupil {
+  animation-duration: 4s;
+  animation-delay: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.dysbuntu-404-face__eye-lid {
+  animation-name: dysbuntu-404-face-eye-lid;
+}
+
+.dysbuntu-404-face__mouth-left {
+  animation-name: dysbuntu-404-face-mouth-left;
+}
+
+.dysbuntu-404-face__mouth-right {
+  animation-name: dysbuntu-404-face-mouth-right;
+}
+
+.dysbuntu-404-face__nose {
+  animation-name: dysbuntu-404-face-nose;
+}
+
+.dysbuntu-404-face__pupil {
+  animation-name: dysbuntu-404-face-pupil;
+}
+
+@keyframes dysbuntu-404-face-eye-lid {
+  0%,
+  40%,
+  45%,
+  100% {
+    transform: translateY(0);
+  }
+
+  42.5% {
+    transform: translateY(17.5px);
+  }
+}
+
+@keyframes dysbuntu-404-face-eyes {
+  from {
+    transform: translateY(112.5px);
+  }
+
+  to {
+    transform: translateY(15px);
+  }
+}
+
+@keyframes dysbuntu-404-face-pupil {
+  0%,
+  37.5%,
+  40%,
+  45%,
+  87.5%,
+  100% {
+    stroke-dashoffset: 0;
+    transform: translate(0, 0);
+  }
+
+  12.5%,
+  25%,
+  62.5%,
+  75% {
+    transform: translate(-35px, 0);
+  }
+
+  42.5% {
+    stroke-dashoffset: 35;
+    transform: translate(0, 17.5px);
+  }
+}
+
+@keyframes dysbuntu-404-face-mouth-left {
+  from,
+  50% {
+    stroke-dashoffset: -102;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dysbuntu-404-face-mouth-right {
+  from,
+  50% {
+    stroke-dashoffset: 102;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dysbuntu-404-face-nose {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(0, 22.5px);
+  }
+}
+
+/*
+From Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/mean-vampirebat-50
+MIT License, Copyright (c) https://mambaui.com/components/pricing
+*/
+.dysbuntu-status-card {
+  display: flex;
+  width: min(320px, 100%);
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  border-radius: 0.25rem;
+  background-color: rgba(17, 24, 39, 1);
+  color: #fff;
+}
+
+.dysbuntu-status-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.dysbuntu-status-title {
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+.dysbuntu-status-price {
+  margin: 0;
+  color: #fff;
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dysbuntu-status-description {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  line-height: 1.625;
+}
+
+.dysbuntu-status-list {
+  flex: 1 1 0%;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+.dysbuntu-status-item {
+  display: flex;
+  margin-bottom: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.dysbuntu-status-item svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  color: rgba(167, 139, 250, 1);
+}
+
+.dysbuntu-status-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dysbuntu-status-action {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 0.25rem;
+  outline: none;
+  background-color: rgba(167, 139, 250, 1);
+  color: rgba(17, 24, 39, 1);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.dysbuntu-status-action-secondary {
+  background-color: transparent;
+  color: rgba(167, 139, 250, 1);
+  outline: 1px solid rgba(167, 139, 250, 1);
+}
+
+/*
+From Uiverse.io by TCdesign-dev - https://uiverse.io/TCdesign-dev/silent-sheep-31
+MIT License, Copyright (c) TCdesign-dev (Custyyyy)
+*/
+.dysbuntu-download-button {
+  display: inline-block;
+  width: 10em;
+  padding: 1em;
+  border: none;
+  border-radius: 7px;
+  background: #E95420;
+  box-shadow: 0 14px 56px -11px rgba(233, 84, 32, 0.8);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.4s;
+}
+
+.dysbuntu-download-button span {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.dysbuntu-download-button span::after {
+  position: absolute;
+  top: 0;
+  right: -20px;
+  content: "gratuit";
+  opacity: 0;
+  transition: 0.7s;
+}
+
+.dysbuntu-download-button:hover span {
+  padding-right: 3.55em;
+}
+
+.dysbuntu-download-button:hover span::after {
+  right: 0;
+  opacity: 1;
+}
+
+.dysbuntu-download-button:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 3px;
+}
+
+/*
+From Uiverse.io by Creatlydev - https://uiverse.io/Creatlydev/grumpy-crab-66
+MIT License, Copyright (c) Creatlydev (Samir Yangua Ruiz)
+*/
+.dysbuntu-hero-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.75em 1.25em 0.75em 1em;
+  border: 1px solid transparent;
+  border-radius: 2em;
+  background: linear-gradient(90deg, rgba(77, 54, 208, 1) 0%, rgba(132, 116, 254, 1) 100%);
+  box-shadow: 0 0.7em 1.5em -0.5em hsla(249, 62%, 51%, 0.745);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+
+.dysbuntu-hero-download:hover {
+  border-color: #f4f5f2;
+}
+
+.dysbuntu-hero-download:active {
+  transform: scale(0.98);
+  box-shadow: 0 0.5em 1.5em -0.5em hsla(249, 62%, 51%, 0.745);
+}
+
+.dysbuntu-hero-download:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 3px;
+}
+
+.dysbuntu-hero-download__icon {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+}
+
+@media (max-width: 639px) {
+  .dysbuntu-hero-download {
+    position: relative;
+    width: 100%;
+    padding-right: 1em;
+  }
+
+  .dysbuntu-hero-download__icon {
+    position: absolute;
+    top: 50%;
+    left: 1em;
+    transform: translateY(-50%);
+  }
+}
+
+/*
+From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/unlucky-rattlesnake-65
+MIT License, Copyright (c) elijahgummer (Elijah W Gummer)
+*/
+.dysbuntu-github-button {
+  --dysbuntu-github-rainbow: linear-gradient(
+    90deg,
+    hsl(0, 100%, 63%),
+    hsl(90, 100%, 63%),
+    hsl(210, 100%, 63%),
+    hsl(195, 100%, 63%),
+    hsl(270, 100%, 63%)
+  );
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1.28px solid transparent;
+  border-radius: 6px;
+  background-image:
+    linear-gradient(#fff, #fff),
+    linear-gradient(#fff 50%, rgba(255, 255, 255, 0.6) 80%, rgba(0, 0, 0, 0)),
+    var(--dysbuntu-github-rainbow);
+  background-origin: border-box;
+  background-clip: padding-box, border-box, border-box;
+  background-size: 200% 100%;
+  color: #5E2750;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  animation: dysbuntu-github-rainbow 3s linear infinite;
+  transition: transform 0.2s ease;
+}
+
+.dysbuntu-github-button::before {
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  z-index: -1;
+  width: 60%;
+  height: 20%;
+  transform: translateX(-50%);
+  background: var(--dysbuntu-github-rainbow);
+  background-size: 200% 100%;
+  content: "";
+  filter: blur(0.8rem);
+  animation: dysbuntu-github-rainbow 3s linear infinite;
+}
+
+.dysbuntu-github-button:hover {
+  transform: scale(1.05);
+}
+
+.dysbuntu-github-button:active {
+  transform: scale(0.95);
+}
+
+.dysbuntu-github-button:focus-visible {
+  outline: 2px solid #5E2750;
+  outline-offset: 3px;
+}
+
+.dysbuntu-github-button-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dysbuntu-github-button-content svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+@keyframes dysbuntu-github-rainbow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.font-sans {
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Orbitron", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F1F1F1;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/*
+From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/silent-lizard-44
+MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan)
+*/
+.dysbuntu-star-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 35px;
+  background: #5E2750;
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  border: 3px solid #5E2750;
+  border-radius: 12px;
+  box-shadow: 0 0 0 rgba(94, 39, 80, 0.4);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dysbuntu-star-1 {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  width: 25px;
+  height: auto;
+  filter: drop-shadow(0 0 0 #fffdef);
+  z-index: -5;
+  transition: all 1s cubic-bezier(0.05, 0.83, 0.43, 0.96);
+  pointer-events: none;
+}
+
+.dysbuntu-star-2 {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  width: 15px;
+  height: auto;
+  filter: drop-shadow(0 0 0 #fffdef);
+  z-index: -5;
+  transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
+  pointer-events: none;
+}
+
+.dysbuntu-star-3 {
+  position: absolute;
+  top: 40%;
+  left: 40%;
+  width: 5px;
+  height: auto;
+  filter: drop-shadow(0 0 0 #fffdef);
+  z-index: -5;
+  transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
+  pointer-events: none;
+}
+
+.dysbuntu-star-4 {
+  position: absolute;
+  top: 20%;
+  left: 40%;
+  width: 8px;
+  height: auto;
+  filter: drop-shadow(0 0 0 #fffdef);
+  z-index: -5;
+  transition: all 0.8s cubic-bezier(0, 0.4, 0, 1.01);
+  pointer-events: none;
+}
+
+.dysbuntu-star-5 {
+  position: absolute;
+  top: 25%;
+  left: 45%;
+  width: 15px;
+  height: auto;
+  filter: drop-shadow(0 0 0 #fffdef);
+  z-index: -5;
+  transition: all 0.6s cubic-bezier(0, 0.4, 0, 1.01);
+  pointer-events: none;
+}
+
+.dysbuntu-star-6 {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: 5px;
+  height: auto;
+  filter: drop-shadow(0 0 0 #fffdef);
+  z-index: -5;
+  transition: all 0.8s ease;
+  pointer-events: none;
+}
+
+.dysbuntu-star-btn:hover {
+  background: transparent;
+  color: #5E2750;
+  box-shadow: 0 0 25px rgba(94, 39, 80, 0.4);
+}
+
+.dysbuntu-star-btn:hover .dysbuntu-star-1 {
+  position: absolute;
+  top: -80%;
+  left: -30%;
+  width: 25px;
+  height: auto;
+  filter: drop-shadow(0 0 10px #fffdef);
+  z-index: 2;
+}
+
+.dysbuntu-star-btn:hover .dysbuntu-star-2 {
+  position: absolute;
+  top: -25%;
+  left: 10%;
+  width: 15px;
+  height: auto;
+  filter: drop-shadow(0 0 10px #fffdef);
+  z-index: 2;
+}
+
+.dysbuntu-star-btn:hover .dysbuntu-star-3 {
+  position: absolute;
+  top: 55%;
+  left: 25%;
+  width: 5px;
+  height: auto;
+  filter: drop-shadow(0 0 10px #fffdef);
+  z-index: 2;
+}
+
+.dysbuntu-star-btn:hover .dysbuntu-star-4 {
+  position: absolute;
+  top: 30%;
+  left: 80%;
+  width: 8px;
+  height: auto;
+  filter: drop-shadow(0 0 10px #fffdef);
+  z-index: 2;
+}
+
+.dysbuntu-star-btn:hover .dysbuntu-star-5 {
+  position: absolute;
+  top: 25%;
+  left: 115%;
+  width: 15px;
+  height: auto;
+  filter: drop-shadow(0 0 10px #fffdef);
+  z-index: 2;
+}
+
+.dysbuntu-star-btn:hover .dysbuntu-star-6 {
+  position: absolute;
+  top: 5%;
+  left: 60%;
+  width: 5px;
+  height: auto;
+  filter: drop-shadow(0 0 10px #fffdef);
+  z-index: 2;
+}
+
+.dysbuntu-fil0 {
+  fill: #fffdef;
+}
+
+/*
+From Uiverse.io by preet_7613 - https://uiverse.io/preet_7613/fat-rattlesnake-0
+MIT License, Copyright (c) preet_7613 (Preet)
+*/
+.dysbuntu-press * {
+  border: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.dysbuntu-press {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  background: #86a6f9;
+  font-size: 11px;
+  color: #17181c;
+  font-family: serif;
+  line-height: 1.5;
+}
+
+.dysbuntu-news-title,
+.dysbuntu-news-description {
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.85);
+}
+
+.dysbuntu-press-sheet,
+.dysbuntu-press-sheet::before,
+.dysbuntu-press-roll {
+  position: absolute;
+}
+
+.dysbuntu-press-sheet,
+.dysbuntu-press-roll {
+  top: 50%;
+  left: 50%;
+}
+
+.dysbuntu-press-sheet {
+  width: 4em;
+  height: 6em;
+  overflow: hidden;
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg);
+}
+
+.dysbuntu-press-sheet::before {
+  position: absolute;
+  top: -6em;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% + 6em);
+  background:
+    linear-gradient(#0000 5.2em, currentColor 5.2em 5.3em, #0000 5.3em 5.5em)
+      0.4em 0 / 3.2em 6em,
+    linear-gradient(#0000 5.5em, currentColor 5.5em 5.7em, #0000 5.7em) 0.6em 0 /
+      2.8em 6em,
+    linear-gradient(
+        90deg,
+        #e3e4e8 0.4em,
+        #0000 0.4em 1.9em,
+        #e3e4e8 1.9em 2.1em,
+        #0000 2.1em 3.6em,
+        #e3e4e8 3.6em
+      )
+      0 0 / 4em 6em,
+    repeating-linear-gradient(
+        #e3e4e8 0 0.4em,
+        #0000 0.4em 5em,
+        #e3e4e8 5em 6em,
+        #0000 6em
+      )
+      0 0 / 4em 6em,
+    linear-gradient(#0000 3.4em, currentColor 3.4em) 100% 0 / 50% 6em,
+    repeating-linear-gradient(currentColor 0 0.2em, #e3e4e8 0.2em 0.4em) 0 0 /
+      4em 6em;
+  background-repeat: repeat-y;
+  color: #17181c;
+  content: "";
+  animation: dysbuntu-press-print 0.5s ease-in-out infinite;
+}
+
+.dysbuntu-press-sheet:nth-child(1)::before,
+.dysbuntu-press-sheet:nth-child(5)::before {
+  color: #c7cad1;
+}
+
+.dysbuntu-press-sheet:nth-child(n + 7):nth-child(-n + 9) {
+  height: 0.4em;
+}
+
+.dysbuntu-press-sheet:nth-child(1) {
+  height: 42em;
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-17.4em, 9.4em) rotateX(-90deg);
+}
+
+.dysbuntu-press-sheet:nth-child(3) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-2.5em, -2.5em);
+}
+
+.dysbuntu-press-sheet:nth-child(5) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-0.5em, -0.7em) rotateX(-75deg);
+}
+
+.dysbuntu-press-sheet:nth-child(7) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(1.7em, -1.85em) rotateX(-15deg);
+}
+
+.dysbuntu-press-sheet:nth-child(7)::before {
+  background-position-y: 5.2em;
+}
+
+.dysbuntu-press-sheet:nth-child(8) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(1.7em, -1.5em) rotateX(15deg);
+}
+
+.dysbuntu-press-sheet:nth-child(8)::before {
+  background-position-y: 4.8em;
+}
+
+.dysbuntu-press-sheet:nth-child(9) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(1.6em, -1.05em) rotateX(45deg);
+}
+
+.dysbuntu-press-sheet:nth-child(9)::before {
+  background-position-y: 4.4em;
+}
+
+.dysbuntu-press-sheet:nth-child(10)::before,
+.dysbuntu-press-sheet:nth-child(11)::before {
+  background-position-y: 4em;
+}
+
+.dysbuntu-press-sheet:nth-child(10) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-0.5em, 1.95em) rotateX(75deg);
+}
+
+.dysbuntu-press-sheet:nth-child(11) {
+  height: 29em;
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-2.5em, 19.25em);
+}
+
+.dysbuntu-press-roll {
+  width: 8em;
+  height: 2em;
+  border-radius: 0.5em / 1em;
+  background-color: #2e3138;
+  background-image: radial-gradient(
+    1em 2em at 0.5em 50%,
+    #17181c 49%,
+    #17181c00 50%
+  );
+}
+
+.dysbuntu-press-roll:nth-child(2) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-3em, -4.5em) skewX(-22.5deg);
+}
+
+.dysbuntu-press-roll:nth-child(4) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-2em, -0.5em) skewX(-22.5deg);
+}
+
+.dysbuntu-press-roll:nth-child(6) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(1em, -1em) skewX(-22.5deg);
+}
+
+.dysbuntu-press-roll:nth-child(12) {
+  transform: translate(-50%, -50%) rotateX(-45deg) rotateZ(-45deg)
+    translate(-2em, 4.45em) skewX(-22.5deg);
+}
+
+@keyframes dysbuntu-press-print {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(6em);
+  }
+}
+
+/*
+From Uiverse.io by ariba_9087 - https://uiverse.io/ariba_9087/slimy-newt-42
+MIT License, Copyright (c) ariba_9087 (Ariba Mansuri)
+*/
+.dysbuntu-download-ambient-container {
+  position: relative;
+  isolation: isolate;
+}
+
+.dysbuntu-download-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2),
+    rgba(0, 0, 0, 0.1)
+  );
+  pointer-events: none;
+}
+
+.dysbuntu-download-ambient::before,
+.dysbuntu-download-ambient::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    #ff9aa2,
+    #ffb7b2,
+    #ffdac1,
+    #e2f0cb,
+    #a2e4ff,
+    #c9afff,
+    #ffb7b2,
+    #ff9aa2
+  );
+  transform: translate(-50%, -50%);
+  filter: blur(50px);
+  opacity: 0.8;
+  content: "";
+  animation: dysbuntu-download-rotate 8s linear infinite;
+}
+
+.dysbuntu-download-ambient::after {
+  width: 180%;
+  height: 180%;
+  opacity: 0.6;
+  animation-name: dysbuntu-download-rotate-reverse;
+}
+
+.dysbuntu-download-ambient-container > section {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes dysbuntu-download-rotate {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes dysbuntu-download-rotate-reverse {
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+/*
+From Uiverse.io by kennyotsu-monochromia - https://uiverse.io/kennyotsu-monochromia/spotty-cheetah-65
+MIT License, Copyright (c) adamgiebl, adamgiebl (Adam Giebl), kennyotsu-monochromia (kennyotsu monochromia)
+*/
+body.dysbuntu-home-pattern {
+  --dysbuntu-home-grid: #e1e1e1;
+  background-color: #f3f3f3;
+  background-image:
+    linear-gradient(
+      0deg,
+      transparent 24%,
+      var(--dysbuntu-home-grid) 25%,
+      var(--dysbuntu-home-grid) 26%,
+      transparent 27%,
+      transparent 74%,
+      var(--dysbuntu-home-grid) 75%,
+      var(--dysbuntu-home-grid) 76%,
+      transparent 77%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent 24%,
+      var(--dysbuntu-home-grid) 25%,
+      var(--dysbuntu-home-grid) 26%,
+      transparent 27%,
+      transparent 74%,
+      var(--dysbuntu-home-grid) 75%,
+      var(--dysbuntu-home-grid) 76%,
+      transparent 77%,
+      transparent
+    );
+  background-size: 55px 55px;
+}
+
+/*
+From Uiverse.io by Gautammsharma - https://uiverse.io/Gautammsharma/perfect-insect-42
+MIT License, Copyright (c) Gautammsharma (Gautam Sharma)
+*/
+.dysbuntu-presentation-grid {
+  position: relative;
+  isolation: isolate;
+  background-color: #f8fafc;
+}
+
+.dysbuntu-presentation-grid__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 20px 30px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    #000 60%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    #000 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.dysbuntu-presentation-grid > section {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+From Uiverse.io by muhammad_1180 - https://uiverse.io/muhammad_1180/ordinary-fish-9
+MIT License, Copyright (c) muhammad_1180 (Muhammad Moazam)
+*/
+.dysbuntu-features-gradient {
+  position: relative;
+  isolation: isolate;
+}
+
+.dysbuntu-features-gradient__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  background: radial-gradient(125% 125% at 50% 10%, #fff 40%, #63e 100%);
+  pointer-events: none;
+}
+
+.dysbuntu-features-gradient > section {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+From Uiverse.io by Madflows - https://uiverse.io/Madflows/stale-baboon-45
+MIT License, Copyright (c) Madflows (Folarin Lawal)
+*/
+.dysbuntu-header-download {
+  position: relative;
+  isolation: isolate;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background: #3d3a4e;
+  background-size: 400%;
+  color: #fff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dysbuntu-header-download::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  width: 100%;
+  height: inherit;
+  border-radius: inherit;
+  background: linear-gradient(
+    82.3deg,
+    rgba(150, 93, 233, 1) 10.8%,
+    rgba(99, 88, 238, 1) 94.3%
+  );
+  transition: all 0.475s;
+}
+
+.dysbuntu-header-download:hover::before,
+.dysbuntu-header-download:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.dysbuntu-header-download:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 3px;
+}
+
+.dysbuntu-header-download-content {
+  position: relative;
+  z-index: 1;
+}
+
+.dysbuntu-header-liquid-glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 8px 28px rgba(17, 24, 39, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 2px 0 2px rgba(255, 96, 145, 0.18),
+    inset -2px 0 2px rgba(90, 155, 255, 0.18);
+  -webkit-backdrop-filter: blur(0) saturate(1.25);
+  backdrop-filter: blur(0) saturate(1.25);
+}
+
+/*
+From Uiverse.io by gagan-gv - https://uiverse.io/gagan-gv/massive-goat-19
+MIT License, Copyright (c) gagan-gv (Gagan Chordia)
+*/
+.dysbuntu-mobile-menu-button {
+  position: relative;
+  width: 150px;
+  height: 50px;
+  border: none;
+  border-radius: 5px;
+  background: #040f16;
+  color: #f5f5f5;
+  cursor: pointer;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  transition: all 0.5s ease-in-out;
+}
+
+.dysbuntu-mobile-menu-button:hover {
+  box-shadow: 0 0 20px 0 #2e2e2e3a;
+}
+
+.dysbuntu-mobile-menu-button:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 3px;
+}
+
+.dysbuntu-mobile-menu-button__icon {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  width: 70px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  transition: all 0.5s;
+}
+
+.dysbuntu-mobile-menu-button__icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.dysbuntu-mobile-menu-button:hover .dysbuntu-mobile-menu-button__icon {
+  width: 175px;
+}
+
+.dysbuntu-mobile-menu-button__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dysbuntu-mobile-menu-button:hover .dysbuntu-mobile-menu-button__text {
+  opacity: 0;
+  transition: all 0.5s;
+}
+
+.dysbuntu-mobile-menu-button:active .dysbuntu-mobile-menu-button__icon {
+  transform: translateY(-50%) scale(0.85);
+}
+
+/*
+From Uiverse.io by uiverse-astronaut
+*/
+.dysbuntu-cir-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e3e8ee;
+  border-radius: 999px;
+  box-shadow:
+    0 1px 1px rgba(14, 17, 22, 0.04),
+    0 20px 40px -24px rgba(14, 17, 22, 0.18);
+  font-family:
+    "Inter",
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.dysbuntu-cir-tabs__r {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dysbuntu-cir-tabs__t {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #111111;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dysbuntu-cir-tabs__t:hover {
+  color: #0e1116;
+}
+
+.dysbuntu-cir-tabs__r:checked + .dysbuntu-cir-tabs__t {
+  background: #5E2750;
+  color: #ffffff !important;
+  box-shadow:
+    0 1px 1px rgba(14, 17, 22, 0.06),
+    0 8px 18px -10px rgba(14, 17, 22, 0.5);
+}
+
+.dysbuntu-cir-tabs__r:focus-visible + .dysbuntu-cir-tabs__t {
+  box-shadow: 0 0 0 3px rgba(46, 125, 239, 0.32);
+}
+
+/*
+From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/kind-otter-31
+MIT License, Copyright (c) kamehame-ha (kameHame HA)
+*/
+.dysbuntu-github-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  outline: 3px solid #181717;
+  outline-offset: -3px;
+  background-color: #181717;
+  color: white;
+  font-size: 1em;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 400ms;
+}
+
+.dysbuntu-github-action svg path {
+  transition: 400ms;
+}
+
+.dysbuntu-github-action:hover,
+.dysbuntu-github-action:focus-visible {
+  background-color: transparent;
+  color: #181717;
+}
+
+.dysbuntu-github-action:hover svg path,
+.dysbuntu-github-action:focus-visible svg path {
+  fill: #181717;
+}
+
+.dysbuntu-github-action:focus-visible {
+  outline: 3px solid #5E2750;
+  outline-offset: 3px;
+}
+
+/* Keep all textual content black while preserving colored backgrounds and accents. */
+[class*="text-gray-"],
+[class*="text-slate-"],
+[class*="text-zinc-"],
+[class*="text-neutral-"],
+[class*="text-stone-"] {
+  color: #111111 !important;
+}
+
+/*
+From Uiverse.io by Cobp - https://uiverse.io/Cobp/great-fish-97
+MIT License, Copyright (c) Cobp (Fabio Cobb)
+*/
+.dysbuntu-documentation-pattern {
+  --dysbuntu-pattern-0: #fff;
+  --dysbuntu-pattern-1: #111;
+  --dysbuntu-pattern-2: #222;
+  --dysbuntu-pattern-3: #333;
+  --dysbuntu-pattern-4: #2e2e2e;
+  --dysbuntu-pattern-5: #d2b48c;
+  --dysbuntu-pattern-6: #b22222;
+  --dysbuntu-pattern-7: #871a1a;
+  --dysbuntu-pattern-8: #ff6347;
+  --dysbuntu-pattern-9: #ff3814;
+  width: 100%;
+  height: 100%;
+  background-color: var(--dysbuntu-pattern-1);
+  background-image:
+    linear-gradient(to top, var(--dysbuntu-pattern-2) 5%, var(--dysbuntu-pattern-1) 6%, var(--dysbuntu-pattern-1) 7%, transparent 7%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 30%, transparent 80%),
+    linear-gradient(to right, var(--dysbuntu-pattern-2), var(--dysbuntu-pattern-4) 5%, transparent 5%),
+    linear-gradient(to right, transparent 6%, var(--dysbuntu-pattern-2) 6%, var(--dysbuntu-pattern-4) 9%, transparent 9%),
+    linear-gradient(to right, transparent 27%, var(--dysbuntu-pattern-2) 27%, var(--dysbuntu-pattern-4) 34%, transparent 34%),
+    linear-gradient(to right, transparent 51%, var(--dysbuntu-pattern-2) 51%, var(--dysbuntu-pattern-4) 57%, transparent 57%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 35%, transparent 35%),
+    linear-gradient(to right, transparent 42%, var(--dysbuntu-pattern-2) 42%, var(--dysbuntu-pattern-4) 44%, transparent 44%),
+    linear-gradient(to right, transparent 45%, var(--dysbuntu-pattern-2) 45%, var(--dysbuntu-pattern-4) 47%, transparent 47%),
+    linear-gradient(to right, transparent 48%, var(--dysbuntu-pattern-2) 48%, var(--dysbuntu-pattern-4) 50%, transparent 50%),
+    linear-gradient(to right, transparent 87%, var(--dysbuntu-pattern-2) 87%, var(--dysbuntu-pattern-4) 91%, transparent 91%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 37.5%, transparent 37.5%),
+    linear-gradient(to right, transparent 14%, var(--dysbuntu-pattern-2) 14%, var(--dysbuntu-pattern-4) 20%, transparent 20%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 40%, transparent 40%),
+    linear-gradient(to right, transparent 10%, var(--dysbuntu-pattern-2) 10%, var(--dysbuntu-pattern-4) 13%, transparent 13%),
+    linear-gradient(to right, transparent 21%, var(--dysbuntu-pattern-2) 21%, #1a1a1a 25%, transparent 25%),
+    linear-gradient(to right, transparent 58%, var(--dysbuntu-pattern-2) 58%, var(--dysbuntu-pattern-4) 64%, transparent 64%),
+    linear-gradient(to right, transparent 92%, var(--dysbuntu-pattern-2) 92%, var(--dysbuntu-pattern-4) 95%, transparent 95%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 48%, transparent 48%),
+    linear-gradient(to right, transparent 96%, var(--dysbuntu-pattern-2) 96%, #1a1a1a 99%, transparent 99%),
+    linear-gradient(to bottom, transparent 68.5%, transparent 76%, var(--dysbuntu-pattern-1) 76%, var(--dysbuntu-pattern-1) 77.5%, transparent 77.5%, transparent 86%, var(--dysbuntu-pattern-1) 86%, var(--dysbuntu-pattern-1) 87.5%, transparent 87.5%),
+    linear-gradient(to right, transparent 35%, var(--dysbuntu-pattern-2) 35%, var(--dysbuntu-pattern-4) 41%, transparent 41%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 68%, transparent 68%),
+    linear-gradient(to right, transparent 78%, var(--dysbuntu-pattern-3) 78%, var(--dysbuntu-pattern-3) 80%, transparent 80%, transparent 82%, var(--dysbuntu-pattern-3) 82%, var(--dysbuntu-pattern-3) 83%, transparent 83%),
+    linear-gradient(to right, transparent 66%, var(--dysbuntu-pattern-2) 66%, var(--dysbuntu-pattern-4) 85%, transparent 85%);
+  background-size: 300px 150px;
+  background-position: center bottom;
+}
+
+.dysbuntu-documentation-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--dysbuntu-pattern-1);
+  background-image:
+    linear-gradient(to top, var(--dysbuntu-pattern-5) 5%, var(--dysbuntu-pattern-1) 6%, var(--dysbuntu-pattern-1) 7%, transparent 7%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 30%, transparent 30%),
+    linear-gradient(to right, var(--dysbuntu-pattern-6), var(--dysbuntu-pattern-7) 5%, transparent 5%),
+    linear-gradient(to right, transparent 6%, var(--dysbuntu-pattern-8) 6%, var(--dysbuntu-pattern-9) 9%, transparent 9%),
+    linear-gradient(to right, transparent 27%, #556b2f 27%, #39481f 34%, transparent 34%),
+    linear-gradient(to right, transparent 51%, #fa8072 51%, #f85441 57%, transparent 57%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 35%, transparent 35%),
+    linear-gradient(to right, transparent 42%, #008080 42%, #004d4d 44%, transparent 44%),
+    linear-gradient(to right, transparent 45%, #008080 45%, #004d4d 47%, transparent 47%),
+    linear-gradient(to right, transparent 48%, #008080 48%, #004d4d 50%, transparent 50%),
+    linear-gradient(to right, transparent 87%, #789 87%, #4f5d6a 91%, transparent 91%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 37.5%, transparent 37.5%),
+    linear-gradient(to right, transparent 14%, #bdb76b 14%, #989244 20%, transparent 20%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 40%, transparent 40%),
+    linear-gradient(to right, transparent 10%, #808000 10%, #4d4d00 13%, transparent 13%),
+    linear-gradient(to right, transparent 21%, #8b4513 21%, #5e2f0d 25%, transparent 25%),
+    linear-gradient(to right, transparent 58%, #8b4513 58%, #5e2f0d 64%, transparent 64%),
+    linear-gradient(to right, transparent 92%, #2f4f4f 92%, #1c2f2f 95%, transparent 95%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 48%, transparent 48%),
+    linear-gradient(to right, transparent 96%, #2f4f4f 96%, #1c2f2f 99%, transparent 99%),
+    linear-gradient(to bottom, transparent 68.5%, transparent 76%, var(--dysbuntu-pattern-1) 76%, var(--dysbuntu-pattern-1) 77.5%, transparent 77.5%, transparent 86%, var(--dysbuntu-pattern-1) 86%, var(--dysbuntu-pattern-1) 87.5%, transparent 87.5%),
+    linear-gradient(to right, transparent 35%, #cd5c5c 35%, #bc3a3a 41%, transparent 41%),
+    linear-gradient(to bottom, var(--dysbuntu-pattern-1) 68%, transparent 68%),
+    linear-gradient(to right, transparent 78%, #bc8f8f 78%, #bc8f8f 80%, transparent 80%, transparent 82%, #bc8f8f 82%, #bc8f8f 83%, transparent 83%),
+    linear-gradient(to right, transparent 66%, #a52a2a 66%, #7c2020 85%, transparent 85%);
+  background-size: 300px 150px;
+  background-position: center bottom;
+  clip-path: circle(150px at center center);
+  animation: dysbuntu-documentation-flashlight 20s ease infinite;
+  pointer-events: none;
+}
+
+.dysbuntu-documentation-pattern::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 59px);
+  bottom: 100px;
+  z-index: 1;
+  width: 25px;
+  height: 10px;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(circle, #fff 50%, transparent 50%),
+    radial-gradient(circle, #fff 50%, transparent 50%);
+  background-size: 10px 10px;
+  background-position: left center, right center;
+  animation: dysbuntu-documentation-eyes 20s infinite;
+  pointer-events: none;
+}
+
+.dysbuntu-documentation-pattern h1 {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
+}
+
+.dysbuntu-documentation-pattern p {
+  color: #f1f1f1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes dysbuntu-documentation-flashlight {
+  0% { clip-path: circle(150px at -25% 10%); }
+  38% { clip-path: circle(150px at 60% 20%); }
+  39% { opacity: 1; clip-path: circle(150px at 60% 86%); }
+  40% { opacity: 0; clip-path: circle(150px at 60% 86%); }
+  41% { opacity: 1; clip-path: circle(150px at 60% 86%); }
+  42% { opacity: 0; clip-path: circle(150px at 60% 86%); }
+  54% { opacity: 0; clip-path: circle(150px at 60% 86%); }
+  55% { opacity: 1; clip-path: circle(150px at 60% 86%); }
+  59% { opacity: 1; clip-path: circle(150px at 60% 86%); }
+  64% { clip-path: circle(150px at 45% 78%); }
+  68% { clip-path: circle(150px at 85% 89%); }
+  72% { clip-path: circle(150px at 60% 86%); }
+  74% { clip-path: circle(150px at 60% 86%); }
+  100% { clip-path: circle(150px at 150% 50%); }
+}
+
+@keyframes dysbuntu-documentation-eyes {
+  0%, 38% { opacity: 0; }
+  39%, 41% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  40% {
+    transform: scaleY(0);
+    filter: none;
+    background-image:
+      radial-gradient(circle, #fff 50%, transparent 50%),
+      radial-gradient(circle, #fff 50%, transparent 50%);
+  }
+  41% {
+    transform: scaleY(1);
+    background-image:
+      radial-gradient(circle, #ff0000 50%, transparent 50%),
+      radial-gradient(circle, #ff0000 50%, transparent 50%);
+    filter: drop-shadow(0 0 4px #ff8686);
+  }
+  42%, 100% { opacity: 0; }
+}
+

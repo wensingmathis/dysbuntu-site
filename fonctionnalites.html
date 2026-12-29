@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonctionnalités — Dysbuntu</title>
+    <meta name="description" content="Découvrez les fonctionnalités de Dysbuntu : Vocalis, Dysbuntu Correcteur, NumDys, Clavia, police OpenDyslexic et confidentialité locale.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dysbuntu: {
+                            50: '#F7F5FC',
+                            100: '#EDE8F5',
+                            600: '#77216F',
+                            700: '#5E2750',
+                            800: '#3D1C35',
+                            900: '#2C1226',
+                            orange: '#E95420'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#F9F9FB] text-[#111111] font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#5E2750] text-white text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+        <span class="bg-[#E95420] text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Nouveau</span>
+        <span>Dysbuntu 0.6 Beta est disponible pour tests et développement.</span>
+        <a href="telechargement.html" class="underline hover:text-orange-300 font-semibold">Télécharger l'ISO</a>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 dysbuntu-header-liquid-glass">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <img src="assets/logo.png" alt="Logo Dysbuntu" class="w-40 h-16 object-contain group-hover:scale-105 transition">
+                    </a>
+                </div>
+                <!-- From Uiverse.io by uiverse-astronaut -->
+                <nav class="dysbuntu-cir-tabs hidden md:inline-flex" aria-label="Navigation principale">
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-index" data-href="index.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-index">Accueil</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-presentation" data-href="presentation.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-presentation">Présentation</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-fonctionnalites" data-href="fonctionnalites.html" checked>
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-fonctionnalites">Fonctionnalités</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-telechargement" data-href="telechargement.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-telechargement">Téléchargement</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-actualites" data-href="actualites.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-actualites">Actualités</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-documentation" data-href="documentation.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-documentation">Documentation</label>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <!--
+                    From Uiverse.io by Madflows - https://uiverse.io/Madflows/stale-baboon-45
+                    MIT License, Copyright (c) Madflows (Folarin Lawal)
+                    -->
+                    <a href="telechargement.html" class="dysbuntu-header-download hidden sm:inline-flex">
+                        <span class="dysbuntu-header-download-content">Télécharger</span>
+                    </a>
+                    <!--
+                    From Uiverse.io by gagan-gv - https://uiverse.io/gagan-gv/massive-goat-19
+                    MIT License, Copyright (c) gagan-gv (Gagan Chordia)
+                    -->
+                    <button id="mobile-menu-btn" class="flex md:hidden dysbuntu-mobile-menu-button" aria-label="Menu" type="button">
+                        <span class="dysbuntu-mobile-menu-button__icon" aria-hidden="true">
+                            <svg viewBox="0 0 175 80" width="40" height="40">
+                                <rect width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                                <rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                                <rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                            </svg>
+                        </span>
+                        <span class="dysbuntu-mobile-menu-button__text" aria-hidden="true">MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Accueil</a>
+            <a href="presentation.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Présentation</a>
+            <a href="fonctionnalites.html" class="block px-3 py-2 rounded-md text-base font-semibold text-[#5E2750] bg-purple-50">Fonctionnalités</a>
+            <a href="telechargement.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Téléchargement</a>
+            <a href="actualites.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Actualités</a>
+            <a href="documentation.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Documentation</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow dysbuntu-features-gradient">
+        <div class="dysbuntu-features-gradient__background" aria-hidden="true"></div>
+        <!-- Header -->
+        <section class="py-16 border-b border-gray-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-[#111111] tracking-tight">
+                    Fonctionnalités & Outils Dysbuntu
+                </h1>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
+                    Découvrez les modules développés spécifiquement pour rendre l'expérience informatique plus lisible, simple et respectueuse de la vie privée.
+                </p>
+            </div>
+        </section>
+
+        <!-- Applications principales -->
+        <section class="py-16 border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <h2 class="text-3xl font-extrabold text-[#111111]">Les 4 piliers logiciels du projet</h2>
+                    <p class="text-gray-600">Des logiciels natifs Linux intégrés à la distribution et disponibles indépendamment.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Vocalis -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center overflow-hidden">
+                                        <img src="assets/vocalis.jpeg" alt="Vocalis Logo" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-[#111111]">Vocalis</h3>
+                                        <span class="text-xs font-semibold text-[#5E2750] bg-[#EDE8F5] px-2 py-0.5 rounded">Synthèse vocale locale</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                Application de lecture de texte à voix haute conçue pour Dysbuntu.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-700">
+                                <li class="flex items-center gap-2">✓ Synthèse vocale avec Piper (haute qualité)</li>
+                                <li class="flex items-center gap-2">✓ eSpeak NG comme solution de secours</li>
+                                <li class="flex items-center gap-2">✓ Fonctionnement 100% local (hors ligne)</li>
+                                <li class="flex items-center gap-2">✓ Interface simple et accessible</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200 text-xs text-gray-500 font-medium">
+                            Dossier source : <code class="bg-white px-2 py-1 rounded border">Vocalis/</code>
+                        </div>
+                    </div>
+
+                    <!-- Dysbuntu Correcteur -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center overflow-hidden">
+                                        <img src="assets/correcteur.png" alt="Correcteur Logo" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-[#111111]">Dysbuntu Correcteur</h3>
+                                        <span class="text-xs font-semibold text-[#5E2750] bg-[#EDE8F5] px-2 py-0.5 rounded">Extension LibreOffice Writer</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                Extension (`.oxt`) qui corrige l'orthographe, la grammaire, les accords et la ponctuation du français.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-700">
+                                <li class="flex items-center gap-2">✓ Soulignement en direct selon le type d'erreur</li>
+                                <li class="flex items-center gap-2">✓ Revue guidée interactive avec explications simples</li>
+                                <li class="flex items-center gap-2">✓ Serveur LanguageTool local (aucun envoi cloud)</li>
+                                <li class="flex items-center gap-2">✓ Rien n'est modifié sans votre validation explicite</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200 text-xs text-gray-500 font-medium">
+                            Dossier source : <code class="bg-white px-2 py-1 rounded border">Dysbuntu-Correcteur/</code>
+                        </div>
+                    </div>
+
+                    <!-- NumDys -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-[#EDE8F5] text-[#5E2750] flex items-center justify-center">
+                                        <svg aria-hidden="true" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <rect x="5" y="3" width="14" height="18" rx="2" />
+                                            <path stroke-linecap="round" d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-[#111111]">NumDys</h3>
+                                        <span class="text-xs font-semibold text-[#5E2750] bg-[#EDE8F5] px-2 py-0.5 rounded">Calculatrice scientifique & graphique</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                Calculatrice native Linux inspirée par la NumWorks, utilisant la police OpenDyslexic.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-700">
+                                <li class="flex items-center gap-2">✓ Calculs scientifiques avec historique et fonctions trigo</li>
+                                <li class="flex items-center gap-2">✓ Traceur de courbes graphiques <code>y = f(x)</code></li>
+                                <li class="flex items-center gap-2">✓ Équations (1er/2nd degré, racines complexes) et Suites</li>
+                                <li class="flex items-center gap-2">✓ Interface intuitive avec grille d'icônes</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200 text-xs text-gray-500 font-medium">
+                            Dossier source : <code class="bg-white px-2 py-1 rounded border">NumDys/</code>
+                        </div>
+                    </div>
+
+                    <!-- Clavia -->
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-[#EDE8F5] text-[#5E2750] flex items-center justify-center">
+                                        <img src="assets/clavia.svg" alt="" aria-hidden="true" class="w-7 h-7">
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-[#111111]">Clavia (v3.5.7)</h3>
+                                        <span class="text-xs font-semibold text-[#5E2750] bg-[#EDE8F5] px-2 py-0.5 rounded">Jeu éducatif de dactylographie</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                Jeu éducatif natif Linux en GTK4 pour apprendre la dactylographie en français avec sauvegarde SQLite.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-700">
+                                <li class="flex items-center gap-2">✓ 36 niveaux répartis en 6 chapitres + mode Sprint</li>
+                                <li class="flex items-center gap-2">✓ Clavier virtuel AZERTY guidé et thèmes Dark/Light</li>
+                                <li class="flex items-center gap-2">✓ 12 sons facultatifs, flamme de série et badges</li>
+                                <li class="flex items-center gap-2">✓ Progression SQLite conservée lors des mises à jour</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200 text-xs text-gray-500 font-medium">
+                            Dossier source : <code class="bg-white px-2 py-1 rounded border">Clavia/</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Axes d'accessibilité & Confidentialité -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <h2 class="text-3xl font-extrabold text-[#111111]">Principes d'accessibilité et de confidentialité</h2>
+                    <p class="text-gray-600">Comment Dysbuntu protège vos données et facilite votre quotidien numérique.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 space-y-3">
+                        <div class="text-[#5E2750]">
+                            <svg aria-hidden="true" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
+                                <circle cx="12" cy="12" r="2.5" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-[#111111] text-lg">Accessibilité visuelle</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Police OpenDyslexic intégrée pour accentuer les lettres et éviter les confusions visuelles. Espacements et contrastes étudiés pour réduire la fatigue oculaire.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 space-y-3">
+                        <div class="text-[#5E2750]">
+                            <svg aria-hidden="true" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="4" width="18" height="13" rx="2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-12h.01M10 9h.01M13 9h.01M16 9h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-[#111111] text-lg">Base Ubuntu & Logiciels libres</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            S'appuie sur la robustesse d'Ubuntu tout en intégrant des suites bureautiques (LibreOffice, ONLYOFFICE) et des navigateurs configurés pour l'accessibilité.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 space-y-3">
+                        <div class="text-[#5E2750]">
+                            <svg aria-hidden="true" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <rect x="4" y="10" width="16" height="11" rx="2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-[#111111] text-lg">Souveraineté & Confidentialité</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Aucune télémétrie intrusive, pas de compte obligatoire. Les corrections (LanguageTool) et la synthèse vocale (Piper) fonctionnent entièrement en local sur votre machine.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statut des fonctionnalités -->
+        <section class="py-16 border-t border-gray-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 rounded-2xl bg-white p-8 shadow-sm border border-gray-200">
+                <h2 class="text-2xl font-bold text-[#5E2750]">État d'avancement des fonctionnalités</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-[#F7F5FC] text-[#5E2750] border-b border-[#d8cce8]">
+                                <th class="p-3 font-semibold">Fonctionnalité</th>
+                                <th class="p-3 font-semibold">Module</th>
+                                <th class="p-3 font-semibold">Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-gray-700">
+                            <tr>
+                                <td class="p-3 font-medium">Synthèse vocale locale (Piper)</td>
+                                <td class="p-3">Vocalis</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">Disponible</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Correction LibreOffice (LanguageTool)</td>
+                                <td class="p-3">Dysbuntu Correcteur</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">Disponible</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Calculatrice scientifique & graphique</td>
+                                <td class="p-3">NumDys</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">Disponible</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Jeu de dactylographie GTK4 (36 leçons)</td>
+                                <td class="p-3">Clavia (v3.5.7)</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">Disponible</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Installateur graphique de la distribution</td>
+                                <td class="p-3">Système Bêta 6</td>
+                                <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">En correction (Bug connu)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 text-gray-600 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/logo.png" alt="Logo Dysbuntu" class="w-8 h-8 object-contain">
+                        <span class="font-bold text-lg text-[#5E2750]">Dysbuntu</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Dysbuntu est un projet indépendant, libre et gratuit visant à rendre l'informatique plus accessible.
+                    </p>
+                    <p class="text-xs font-semibold text-[#5E2750]">Développé avec passion en France.</p>
+                    <p class="mt-1 text-xs font-semibold text-[#5E2750]">Projet assisté par l’IA</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="index.html" class="hover:text-[#5E2750]">Accueil</a></li>
+                        <li><a href="presentation.html" class="hover:text-[#5E2750]">Présentation</a></li>
+                        <li><a href="fonctionnalites.html" class="hover:text-[#5E2750]">Fonctionnalités</a></li>
+                        <li><a href="telechargement.html" class="hover:text-[#5E2750]">Téléchargement</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Ressources</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="actualites.html" class="hover:text-[#5E2750]">Actualités</a></li>
+                        <li><a href="documentation.html" class="hover:text-[#5E2750]">Documentation</a></li>
+                        <li><a href="https://github.com/wensingmathis/Dysbuntu" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Dépôt GitHub</a></li>
+                        <li><a href="https://www.youtube.com/@Mathinux/shorts" target="_blank" rel="noopener" class="hover:text-[#5E2750]">YouTube Mathinux</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Informations</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://wensingmathis.fr" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Site du développeur</a></li>
+                        <li><a href="https://github.com/wensingmathis/Dysbuntu/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Licence GPL-3.0</a></li>
+                        <li><a href="documentation.html#faq" class="hover:text-[#5E2750]">FAQ & Aide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
+                <p>© 2026 Mathis Wensing. Tous droits réservés.</p>
+                <p class="mt-2 sm:mt-0">Distribué sous licence GNU GPL-3.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/accessibility.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

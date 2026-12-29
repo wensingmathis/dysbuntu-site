@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation — Dysbuntu</title>
+    <meta name="description" content="Découvrez l'histoire, la vision, les principes et la chronologie du projet open source Dysbuntu.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dysbuntu: {
+                            50: '#F7F5FC',
+                            100: '#EDE8F5',
+                            600: '#77216F',
+                            700: '#5E2750',
+                            800: '#3D1C35',
+                            900: '#2C1226',
+                            orange: '#E95420'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#F9F9FB] text-[#111111] font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-[#5E2750] text-white text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+        <span class="bg-[#E95420] text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Nouveau</span>
+        <span>Dysbuntu 0.6 Beta est disponible pour tests et développement.</span>
+        <a href="telechargement.html" class="underline hover:text-orange-300 font-semibold">Télécharger l'ISO</a>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 dysbuntu-header-liquid-glass">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <img src="assets/logo.png" alt="Logo Dysbuntu" class="w-40 h-16 object-contain group-hover:scale-105 transition">
+                    </a>
+                </div>
+                <!-- From Uiverse.io by uiverse-astronaut -->
+                <nav class="dysbuntu-cir-tabs hidden md:inline-flex" aria-label="Navigation principale">
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-index" data-href="index.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-index">Accueil</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-presentation" data-href="presentation.html" checked>
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-presentation">Présentation</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-fonctionnalites" data-href="fonctionnalites.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-fonctionnalites">Fonctionnalités</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-telechargement" data-href="telechargement.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-telechargement">Téléchargement</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-actualites" data-href="actualites.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-actualites">Actualités</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-documentation" data-href="documentation.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-documentation">Documentation</label>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <!--
+                    From Uiverse.io by Madflows - https://uiverse.io/Madflows/stale-baboon-45
+                    MIT License, Copyright (c) Madflows (Folarin Lawal)
+                    -->
+                    <a href="telechargement.html" class="dysbuntu-header-download hidden sm:inline-flex">
+                        <span class="dysbuntu-header-download-content">Télécharger</span>
+                    </a>
+                    <!--
+                    From Uiverse.io by gagan-gv - https://uiverse.io/gagan-gv/massive-goat-19
+                    MIT License, Copyright (c) gagan-gv (Gagan Chordia)
+                    -->
+                    <button id="mobile-menu-btn" class="flex md:hidden dysbuntu-mobile-menu-button" aria-label="Menu" type="button">
+                        <span class="dysbuntu-mobile-menu-button__icon" aria-hidden="true">
+                            <svg viewBox="0 0 175 80" width="40" height="40">
+                                <rect width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                                <rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                                <rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                            </svg>
+                        </span>
+                        <span class="dysbuntu-mobile-menu-button__text" aria-hidden="true">MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Accueil</a>
+            <a href="presentation.html" class="block px-3 py-2 rounded-md text-base font-semibold text-[#5E2750] bg-purple-50">Présentation</a>
+            <a href="fonctionnalites.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Fonctionnalités</a>
+            <a href="telechargement.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Téléchargement</a>
+            <a href="actualites.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Actualités</a>
+            <a href="documentation.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Documentation</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow dysbuntu-presentation-grid">
+        <div class="dysbuntu-presentation-grid__background" aria-hidden="true"></div>
+        <!-- Header banner -->
+        <section class="py-16 border-b border-gray-200">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-[#111111] tracking-tight">
+                    Pourquoi le projet Dysbuntu ?
+                </h1>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
+                    Découvrir l'histoire, la philosophie et la vision d'un système Linux conçu pour l'accessibilité numérique.
+                </p>
+            </div>
+        </section>
+
+        <!-- Content Sections -->
+        <section class="py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                
+                <!-- Pourquoi ce projet -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#5E2750] border-l-4 border-[#E95420] pl-4">
+                        L'origine du projet
+                    </h2>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        Dysbuntu est né d'un constat simple : les systèmes d'exploitation grand public ne prennent pas toujours en compte les spécificités des personnes dyslexiques, dysgraphiques ou dysorthographiques. Les polices par défaut, les contrastes, la complexité des menus et l'absence d'outils d'accompagnement natifs peuvent transformer l'utilisation d'un ordinateur en parcours du combattant.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-base">
+                        Le projet cherche à démontrer que Linux et les logiciels libres possèdent une souplesse idéale pour façonner des environnements inclusifs, respectueux et adaptés à chaque utilisateur.
+                    </p>
+                </div>
+
+                <!-- La vision -->
+                <div class="space-y-6 bg-[#F7F5FC] p-8 rounded-2xl border border-[#d8cce8]">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#5E2750]">
+                        Notre vision
+                    </h2>
+                    <blockquote class="text-xl font-medium text-[#5E2750] italic">
+                        « L'accessibilité informatique ne devrait pas être une option ou un module complexe à installer : elle doit être au cœur même du système d'exploitation. »
+                    </blockquote>
+                    <p class="text-[#3D1C35] leading-relaxed text-sm">
+                        Dysbuntu ambitionne de proposer un espace numérique où chacun peut adapter son affichage, utiliser des outils de dictée vocale locale, corriger ses écrits en toute autonomie et apprendre sans barrière technique.
+                    </p>
+                </div>
+
+                <!-- Les principes -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#5E2750] border-l-4 border-[#E95420] pl-4">
+                        Les principes fondateurs
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
+                            <h3 class="font-bold text-[#5E2750] text-lg">Un projet libre</h3>
+                            <p class="text-sm text-gray-600">Distribué sous licence GNU GPL-3.0, garantissant l'accès au code source et la liberté de modification.</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
+                            <h3 class="font-bold text-[#5E2750] text-lg">Un projet gratuit</h3>
+                            <p class="text-sm text-gray-600">Entièrement gratuit, sans abonnement, sans publicité et sans piège commercial.</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
+                            <h3 class="font-bold text-[#5E2750] text-lg">Un projet français</h3>
+                            <p class="text-sm text-gray-600">Développé en France par Mathis Wensing, avec une documentation et des outils adaptés au français.</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
+                            <h3 class="font-bold text-[#5E2750] text-lg">Un projet évolutif</h3>
+                            <p class="text-sm text-gray-600">Construit par étapes modulaires (Vocalis, Dysbuntu Correcteur, NumDys, Clavia) à l'écoute des retours.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline / Développement -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#5E2750] border-l-4 border-[#E95420] pl-4">
+                        Évolution du projet
+                    </h2>
+                    <div class="border-l-2 border-purple-300 pl-6 space-y-8 ml-2">
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-[#E95420] border-2 border-white"></span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold text-[#5E2750] bg-[#EDE8F5] px-2 py-0.5 rounded">Décembre 2026</span>
+                                <h3 class="text-lg font-bold text-[#111111]">Publication de la Bêta 6</h3>
+                                <p class="text-sm text-gray-600">Version expérimentale majeure structurant l'ensemble des modules (Vocalis, Clavia, NumDys, Dysbuntu Correcteur).</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-purple-400 border-2 border-white"></span>
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded">Phase de développement continu</span>
+                                <h3 class="text-lg font-bold text-[#111111]">Modularisation et Outils natifs</h3>
+                                <p class="text-sm text-gray-600">Intégration de la police OpenDyslexic, développement de Clavia 3.5.7, mise en place des solutions locales LanguageTool et Piper.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 text-gray-600 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/logo.png" alt="Logo Dysbuntu" class="w-8 h-8 object-contain">
+                        <span class="font-bold text-lg text-[#5E2750]">Dysbuntu</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Dysbuntu est un projet indépendant, libre et gratuit visant à rendre l'informatique plus accessible.
+                    </p>
+                    <p class="text-xs font-semibold text-[#5E2750]">Développé avec passion en France.</p>
+                    <p class="mt-1 text-xs font-semibold text-[#5E2750]">Projet assisté par l’IA</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="index.html" class="hover:text-[#5E2750]">Accueil</a></li>
+                        <li><a href="presentation.html" class="hover:text-[#5E2750]">Présentation</a></li>
+                        <li><a href="fonctionnalites.html" class="hover:text-[#5E2750]">Fonctionnalités</a></li>
+                        <li><a href="telechargement.html" class="hover:text-[#5E2750]">Téléchargement</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Ressources</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="actualites.html" class="hover:text-[#5E2750]">Actualités</a></li>
+                        <li><a href="documentation.html" class="hover:text-[#5E2750]">Documentation</a></li>
+                        <li><a href="https://github.com/wensingmathis/Dysbuntu" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Dépôt GitHub</a></li>
+                        <li><a href="https://www.youtube.com/@Mathinux/shorts" target="_blank" rel="noopener" class="hover:text-[#5E2750]">YouTube Mathinux</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Informations</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://wensingmathis.fr" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Site du développeur</a></li>
+                        <li><a href="https://github.com/wensingmathis/Dysbuntu/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Licence GPL-3.0</a></li>
+                        <li><a href="documentation.html#faq" class="hover:text-[#5E2750]">FAQ & Aide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
+                <p>© 2026 Mathis Wensing. Tous droits réservés.</p>
+                <p class="mt-2 sm:mt-0">Distribué sous licence GNU GPL-3.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/accessibility.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

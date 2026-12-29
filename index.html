@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dysbuntu — L'informatique, pensée pour tous</title>
+    <meta name="description" content="Dysbuntu est une distribution Linux libre et gratuite basée sur Ubuntu, pensée pour rendre l'informatique accessible aux personnes DYS.">
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Dysbuntu — L'informatique, pensée pour tous">
+    <meta property="og:description" content="Distribution Linux libre et gratuite conçue pour l'accessibilité numérique et les troubles DYS.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/wensingmathis/Dysbuntu">
+    <meta property="og:image" content="assets/logo.png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dysbuntu: {
+                            50: '#F7F5FC',
+                            100: '#EDE8F5',
+                            600: '#77216F', /* Aubergine Ubuntu inspired tone */
+                            700: '#5E2750',
+                            800: '#3D1C35',
+                            900: '#2C1226',
+                            orange: '#E95420' /* Ubuntu orange accent */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- OpenDyslexic Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css">
+    <!-- Custom Accessibility & Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-[#F9F9FB] dysbuntu-home-pattern text-[#111111] font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar (Ubuntu inspired) -->
+    <div class="bg-[#5E2750] text-white text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+        <span class="bg-[#E95420] text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Nouveau</span>
+        <span>Dysbuntu 0.6 Beta est disponible pour tests et développement.</span>
+        <a href="telechargement.html" class="underline hover:text-orange-300 font-semibold">Télécharger l'ISO</a>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 dysbuntu-header-liquid-glass">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <img src="assets/logo.png" alt="Logo Dysbuntu" class="w-40 h-16 object-contain group-hover:scale-105 transition">
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <!-- From Uiverse.io by uiverse-astronaut -->
+                <nav class="dysbuntu-cir-tabs hidden md:inline-flex" aria-label="Navigation principale">
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-index" data-href="index.html" checked>
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-index">Accueil</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-presentation" data-href="presentation.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-presentation">Présentation</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-fonctionnalites" data-href="fonctionnalites.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-fonctionnalites">Fonctionnalités</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-telechargement" data-href="telechargement.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-telechargement">Téléchargement</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-actualites" data-href="actualites.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-actualites">Actualités</label>
+                    <input class="dysbuntu-cir-tabs__r" type="radio" name="dysbuntu-nav" id="dysbuntu-nav-documentation" data-href="documentation.html">
+                    <label class="dysbuntu-cir-tabs__t" for="dysbuntu-nav-documentation">Documentation</label>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-4">
+                    <!--
+                    From Uiverse.io by Madflows - https://uiverse.io/Madflows/stale-baboon-45
+                    MIT License, Copyright (c) Madflows (Folarin Lawal)
+                    -->
+                    <a href="telechargement.html" class="dysbuntu-header-download hidden sm:inline-flex">
+                        <span class="dysbuntu-header-download-content">Télécharger Bêta 6</span>
+                    </a>
+                    
+                    <!-- Mobile Hamburger -->
+                    <!--
+                    From Uiverse.io by gagan-gv - https://uiverse.io/gagan-gv/massive-goat-19
+                    MIT License, Copyright (c) gagan-gv (Gagan Chordia)
+                    -->
+                    <button id="mobile-menu-btn" class="flex md:hidden dysbuntu-mobile-menu-button" aria-label="Menu" type="button">
+                        <span class="dysbuntu-mobile-menu-button__icon" aria-hidden="true">
+                            <svg viewBox="0 0 175 80" width="40" height="40">
+                                <rect width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                                <rect y="30" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                                <rect y="60" width="80" height="15" fill="#f0f0f0" rx="10"></rect>
+                            </svg>
+                        </span>
+                        <span class="dysbuntu-mobile-menu-button__text" aria-hidden="true">MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="index.html" class="block px-3 py-2 rounded-md text-base font-semibold text-[#5E2750] bg-purple-50">Accueil</a>
+            <a href="presentation.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Présentation</a>
+            <a href="fonctionnalites.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Fonctionnalités</a>
+            <a href="telechargement.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Téléchargement</a>
+            <a href="actualites.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Actualités</a>
+            <a href="documentation.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Documentation</a>
+            <div class="pt-2">
+                <a href="telechargement.html" class="w-full text-center block px-4 py-2 text-white bg-[#E95420] rounded-xl font-semibold">Télécharger Dysbuntu</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section (Ubuntu inspired structure & contrast) -->
+        <section class="relative overflow-hidden pt-16 pb-24 lg:pt-28 lg:pb-36 border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#111111] tracking-tight leading-tight">
+                            L'informatique, <br><span class="text-[#5E2750]">pensée pour tous.</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-gray-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Dysbuntu est un projet Linux libre et gratuit qui cherche à rendre l'informatique plus accessible aux personnes DYS, grâce à un environnement personnalisable, simple et pensé pour les besoins de chacun.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                            <a href="fonctionnalites.html" class="dysbuntu-star-btn">
+                                Découvrir Dysbuntu
+                                <div class="dysbuntu-star-1">
+                                  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <path class="dysbuntu-fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path>
+                                  </svg>
+                                </div>
+                                <div class="dysbuntu-star-2">
+                                  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <path class="dysbuntu-fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path>
+                                  </svg>
+                                </div>
+                                <div class="dysbuntu-star-3">
+                                  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <path class="dysbuntu-fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path>
+                                  </svg>
+                                </div>
+                                <div class="dysbuntu-star-4">
+                                  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <path class="dysbuntu-fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path>
+                                  </svg>
+                                </div>
+                                <div class="dysbuntu-star-5">
+                                  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <path class="dysbuntu-fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path>
+                                  </svg>
+                                </div>
+                                <div class="dysbuntu-star-6">
+                                  <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd" viewBox="0 0 784.11 815.53" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                    <path class="dysbuntu-fil0" d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78 207.96,29.37 371.12,197.68 392.05,407.74 20.93,-210.06 184.09,-378.37 392.05,-407.74 -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"></path>
+                                  </svg>
+                                </div>
+                            </a>
+                            <!--
+                            From Uiverse.io by Creatlydev - https://uiverse.io/Creatlydev/grumpy-crab-66
+                            MIT License, Copyright (c) Creatlydev (Samir Yangua Ruiz)
+                            -->
+                            <a href="telechargement.html" class="dysbuntu-hero-download">
+                                <svg
+                                    class="dysbuntu-hero-download__icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    stroke-linejoin="round"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path fill="none" d="M0 0h24v24H0z" stroke="none"></path>
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path>
+                                    <path d="M7 11l5 5l5 -5"></path>
+                                    <path d="M12 4l0 12"></path>
+                                </svg>
+                                <span class="dysbuntu-hero-download__text">Télécharger la Bêta 6</span>
+                            </a>
+                        </div>
+                        <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 text-xs text-gray-500 font-medium">
+                            <span>100% Libre & Gratuit (GPL-3.0)</span>
+                            <span>Confidentialité locale</span>
+                            <span>Fait en France</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <!--
+                        From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/selfish-owl-57
+                        MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
+                        -->
+                        <div class="dysbuntu-home-preview" tabindex="0" role="group" aria-label="Aperçu du bureau Dysbuntu. Survolez ou sélectionnez pour découvrir les informations.">
+                            <img class="dysbuntu-home-preview__image" src="assets/accueil.png" alt="Aperçu du bureau Dysbuntu">
+                            <div class="dysbuntu-home-preview__content">
+                                <p class="dysbuntu-home-preview__title">Bureau Dysbuntu (Bêta 6)</p>
+                                <p class="dysbuntu-home-preview__description">
+                                    Un environnement Linux personnalisable, pensé pour rendre l'informatique plus accessible aux personnes DYS.
+                                    <span class="dysbuntu-home-preview__foundation">Ubuntu Foundation</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Pourquoi Dysbuntu -->
+        <section class="py-20 border-b border-gray-200">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#111111]">
+                    Et si l'informatique s'adaptait davantage à ses utilisateurs ?
+                </h2>
+                <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                    Les systèmes informatiques classiques ne sont pas toujours adaptés aux besoins de chacun. Certaines interfaces peuvent être difficiles à lire, à comprendre ou à utiliser au quotidien pour les personnes dyslexiques, dysgraphiques ou dysorthographiques.
+                </p>
+                <div class="p-8 rounded-2xl bg-[#F7F5FC] border border-[#d8cce8] text-[#5E2750] font-medium text-lg leading-relaxed shadow-sm">
+                    « Dysbuntu propose une alternative bienveillante : un système d'exploitation basé sur Ubuntu, épuré, personnalisable et doté d'outils natifs pour simplifier la lecture, l'écriture et le calcul. »
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Les valeurs (Ubuntu Vanilla grid style) -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-3xl font-extrabold text-[#111111]">Nos valeurs fondamentales</h2>
+                    <p class="text-gray-600 text-lg">Les principes qui guident chaque choix de conception de Dysbuntu.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Carte 1 -->
+                    <!--
+                    From Uiverse.io by SteveBloX - https://uiverse.io/SteveBloX/dangerous-warthog-85
+                    MIT License, Copyright (c) SteveBloX (SteveBloX)
+                    -->
+                    <div class="dysbuntu-values-card group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-[#5E2750] flex items-center justify-center font-bold text-2xl mb-6 group-hover:bg-[#5E2750] group-hover:text-white transition">
+                            <img src="assets/accessibility2.jpg" alt="" aria-hidden="true" class="dysbuntu-accessibility-icon">
+                        </div>
+                        <h3 class="text-xl font-bold text-[#111111] mb-3">Accessibilité</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Rendre l'informatique accessible à tous grâce à des polices adaptées (OpenDyslexic), des contrastes étudiés et une interface lisible.
+                        </p>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <!--
+                    From Uiverse.io by SteveBloX - https://uiverse.io/SteveBloX/dangerous-warthog-85
+                    MIT License, Copyright (c) SteveBloX (SteveBloX)
+                    -->
+                    <div class="dysbuntu-values-card group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-[#5E2750] flex items-center justify-center font-bold text-2xl mb-6 group-hover:bg-[#5E2750] group-hover:text-white transition">
+                            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+                                <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#111111] mb-3">Simplicité</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Éviter les interfaces compliquées et inutiles pour se concentrer sur l'essentiel, avec des outils intuitifs et épurés.
+                        </p>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <!--
+                    From Uiverse.io by SteveBloX - https://uiverse.io/SteveBloX/dangerous-warthog-85
+                    MIT License, Copyright (c) SteveBloX (SteveBloX)
+                    -->
+                    <div class="dysbuntu-values-card group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-[#5E2750] flex items-center justify-center font-bold text-2xl mb-6 group-hover:bg-[#5E2750] group-hover:text-white transition">
+                            <img src="assets/liberte-icon.png" alt="" aria-hidden="true" class="dysbuntu-liberty-icon">
+                        </div>
+                        <h3 class="text-xl font-bold text-[#111111] mb-3">Liberté</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Privilégier les logiciels libres et open source (GPL-3.0), garantissant la transparence, l'auditabilité et l'indépendance technologique.
+                        </p>
+                    </div>
+
+                    <!-- Carte 4 -->
+                    <!--
+                    From Uiverse.io by SteveBloX - https://uiverse.io/SteveBloX/dangerous-warthog-85
+                    MIT License, Copyright (c) SteveBloX (SteveBloX)
+                    -->
+                    <div class="dysbuntu-values-card group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-[#5E2750] flex items-center justify-center font-bold text-2xl mb-6 group-hover:bg-[#5E2750] group-hover:text-white transition">
+                            <img src="assets/confidentialite-icon.png" alt="" aria-hidden="true" class="dysbuntu-confidentiality-icon">
+                        </div>
+                        <h3 class="text-xl font-bold text-[#111111] mb-3">Confidentialité</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Privilégier les solutions locales (synthèse vocale Piper, correction LanguageTool) et limiter drastiquement les dépendances au cloud.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Présentation Rapide & Outils -->
+        <section class="py-20 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <h2 class="text-3xl font-bold text-[#111111]">Un écosystème d'applications dédiées</h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            Dysbuntu intègre des outils natifs conçus spécifiquement pour répondre aux besoins des utilisateurs :
+                        </p>
+                        <ul class="space-y-3 text-gray-800 text-sm font-medium">
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-[#EDE8F5] text-[#5E2750] flex items-center justify-center text-xs font-bold">✓</span>
+                                <strong>Vocalis :</strong> Application de lecture vocale locale (Piper & eSpeak NG).
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-[#EDE8F5] text-[#5E2750] flex items-center justify-center text-xs font-bold">✓</span>
+                                <strong>Dysbuntu Correcteur :</strong> Extension LibreOffice de correction guidée du français.
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-[#EDE8F5] text-[#5E2750] flex items-center justify-center text-xs font-bold">✓</span>
+                                <strong>NumDys :</strong> Calculatrice scientifique et graphique pour Linux inspirée de NumWorks.
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-[#EDE8F5] text-[#5E2750] flex items-center justify-center text-xs font-bold">✓</span>
+                                <strong>Clavia :</strong> Jeu d'apprentissage de la dactylographie GTK4 (36 leçons).
+                            </li>
+                        </ul>
+                        <div class="pt-2">
+                            <a href="fonctionnalites.html" class="inline-flex items-center font-semibold text-[#5E2750] hover:underline">
+                                Explorer toutes les fonctionnalités
+                            </a>
+                        </div>
+                    </div>
+                    <!--
+                    From Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/mean-vampirebat-50
+                    MIT License, Copyright (c) https://mambaui.com/components/pricing
+                    -->
+                    <div class="dysbuntu-status-card">
+                        <div class="dysbuntu-status-header">
+                            <h3 class="dysbuntu-status-title">Dysbuntu</h3>
+                            <p class="dysbuntu-status-price">Gratuit</p>
+                        </div>
+                        <p class="dysbuntu-status-description">
+                            Bêta 6 : version expérimentale qui évolue grâce à vos retours et contributions.
+                        </p>
+                        <ul class="dysbuntu-status-list">
+                            <li class="dysbuntu-status-item">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Distribution libre basée sur Ubuntu.</span>
+                            </li>
+                            <li class="dysbuntu-status-item">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Cette version est dédiée aux tests et au développement.</span>
+                            </li>
+                            <li class="dysbuntu-status-item">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Problème connu : l’installateur graphique ne se lance pas.</span>
+                            </li>
+                        </ul>
+                        <div class="dysbuntu-status-actions">
+                            <a href="telechargement.html" class="dysbuntu-status-action">
+                                Télécharger la Bêta 6
+                            </a>
+                            <a href="https://github.com/wensingmathis/Dysbuntu" target="_blank" rel="noopener" class="dysbuntu-status-action dysbuntu-status-action-secondary">
+                                Voir sur GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Communauté -->
+        <section class="py-16 border-t border-gray-200 text-center">
+            <div class="max-w-4xl mx-auto px-4 space-y-6">
+                <h2 class="text-3xl font-bold text-[#111111]">Rejoignez la communauté</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Dysbuntu est un projet indépendant et open source. Vous pouvez contribuer au code, signaler des bugs ou suggérer des améliorations.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <!--
+                    From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/kind-otter-31
+                    MIT License, Copyright (c) kamehame-ha (kameHame HA)
+                    -->
+                    <a href="https://github.com/wensingmathis/Dysbuntu" target="_blank" rel="noopener" class="dysbuntu-github-action">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 0.296997C5.37 0.296997 0 5.67 0 12.297C0 17.6 3.438 22.097 8.205 23.682C8.805 23.795 9.025 23.424 9.025 23.105C9.025 22.82 9.015 22.065 9.01 21.065C5.672 21.789 4.968 19.455 4.968 19.455C4.422 18.07 3.633 17.7 3.633 17.7C2.546 16.956 3.717 16.971 3.717 16.971C4.922 17.055 5.555 18.207 5.555 18.207C6.625 20.042 8.364 19.512 9.05 19.205C9.158 18.429 9.467 17.9 9.81 17.6C7.145 17.3 4.344 16.268 4.344 11.67C4.344 10.36 4.809 9.29 5.579 8.45C5.444 8.147 5.039 6.927 5.684 5.274C5.684 5.274 6.689 4.952 8.984 6.504C9.944 6.237 10.964 6.105 11.984 6.099C13.004 6.105 14.024 6.237 14.984 6.504C17.264 4.952 18.269 5.274 18.269 5.274C18.914 6.927 18.509 8.147 18.389 8.45C19.154 9.29 19.619 10.36 19.619 11.67C19.619 16.28 16.814 17.295 14.144 17.59C14.564 17.95 14.954 18.686 14.954 19.81C14.954 21.416 14.939 22.706 14.939 23.096C14.939 23.411 15.149 23.786 15.764 23.666C20.565 22.092 24 17.592 24 12.297C24 5.67 18.627 0.296997 12 0.296997Z" fill="white"></path>
+                        </svg>
+                        <span>Dépôt GitHub officiel</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Ubuntu inspired professional footer) -->
+    <footer class="bg-white border-t border-gray-200 text-gray-600 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <img src="assets/logo.png" alt="Logo Dysbuntu" class="w-8 h-8 object-contain">
+                        <span class="font-bold text-lg text-[#5E2750]">Dysbuntu</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Dysbuntu est un projet indépendant, libre et gratuit visant à rendre l'informatique plus accessible.
+                    </p>
+                    <p class="text-xs font-semibold text-[#5E2750]">Développé avec passion en France</p>
+                    <p class="mt-1 text-xs font-semibold text-[#5E2750]">Projet assisté par l’IA</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="index.html" class="hover:text-[#5E2750]">Accueil</a></li>
+                        <li><a href="presentation.html" class="hover:text-[#5E2750]">Présentation</a></li>
+                        <li><a href="fonctionnalites.html" class="hover:text-[#5E2750]">Fonctionnalités</a></li>
+                        <li><a href="telechargement.html" class="hover:text-[#5E2750]">Téléchargement</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Ressources</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="actualites.html" class="hover:text-[#5E2750]">Actualités</a></li>
+                        <li><a href="documentation.html" class="hover:text-[#5E2750]">Documentation</a></li>
+                        <li><a href="https://github.com/wensingmathis/Dysbuntu" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Dépôt GitHub</a></li>
+                        <li><a href="https://www.youtube.com/@Mathinux/shorts" target="_blank" rel="noopener" class="hover:text-[#5E2750]">YouTube Mathinux</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-[#111111] mb-3">Informations</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://wensingmathis.fr" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Site du développeur</a></li>
+                        <li><a href="https://github.com/wensingmathis/Dysbuntu/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-[#5E2750]">Licence GPL-3.0</a></li>
+                        <li><a href="documentation.html#faq" class="hover:text-[#5E2750]">FAQ & Aide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
+                <p>© 2026 Mathis Wensing. Tous droits réservés.</p>
+                <p class="mt-2 sm:mt-0">Distribué sous licence GNU GPL-3.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Accessibility Engine Script -->
+    <script src="assets/js/accessibility.js"></script>
+    <!-- Main UI Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
